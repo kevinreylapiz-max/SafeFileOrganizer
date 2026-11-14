@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.bak
+*.bak.*
+.pytest_cache/
+tests/last_run.log
+prompts/
+dist/
+.synapse-local/
+state/
+checkpoints/
+journal/
+config.local.json
+*.tmp
+.DS_Store
+Thumbs.db
