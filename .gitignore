@@ -6,6 +6,10 @@ __pycache__/
 tests/last_run.log
 prompts/
 dist/
+build/
+.venv/
+*.spec
+*.coverage
 .synapse-local/
 state/
 checkpoints/

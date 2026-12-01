@@ -1,0 +1,23 @@
+SafeFileOrganizer Companion bundles PySide6 (Qt for Python) and Qt libraries.
+The release build records the exact PySide6 and Qt versions below this notice.
+
+PySide6 and the Qt libraries are provided under their respective upstream
+licenses. The Qt for Python and Qt components used by this application are
+distributed under the GNU Lesser General Public License, version 3 (LGPLv3),
+unless a specific bundled component identifies another applicable license.
+The upstream projects also offer other license options; this project does not
+relicense PySide6 or Qt under the root MIT license.
+
+License and source information:
+
+- Qt for Python licensing: https://doc.qt.io/qtforpython-6/licenses.html
+- Qt licensing and LGPL obligations: https://www.qt.io/development/open-source-lgpl-obligations
+- GNU LGPLv3 license text: https://www.gnu.org/licenses/lgpl-3.0.txt
+- PySide6 source repository: https://code.qt.io/cgit/pyside/pyside-setup.git/
+- Qt source repositories: https://code.qt.io/
+
+This onedir distribution keeps the Qt libraries dynamically bundled. Preserve
+the upstream notices and the user's rights to replace or relink LGPL
+components. Release publishers must make the corresponding source for the
+exact bundled versions available, or provide the written offer required by
+the applicable license. Consult the upstream license texts for full terms.

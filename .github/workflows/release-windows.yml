@@ -1,0 +1,43 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install companion and build dependencies
+        run: python -m pip install -r companion/requirements.txt -r companion/requirements-build.txt
+
+      - name: Test frozen core
+        run: python -m unittest discover tests -v
+
+      - name: Test companion
+        run: python -m unittest discover companion/tests -v
+
+      - name: Build and smoke-test Windows bundle
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ github.ref_name }}
+        run: ./scripts/build_windows_release.ps1 -Version $env:RELEASE_VERSION -SkipTests
+
+      - name: Attach assets to tagged GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/SafeFileOrganizerCompanion-${{ github.ref_name }}-windows-x64.zip
+            dist/SHA256SUMS.txt
