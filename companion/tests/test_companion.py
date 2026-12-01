@@ -346,7 +346,10 @@ class SandboxTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
             sandbox = create_demo_sandbox(home)
-            self.assertEqual(sandbox.parent, home / "SafeFileOrganizer_Sandbox")
+            self.assertEqual(
+                sandbox.parent.resolve(),
+                (home / "SafeFileOrganizer_Sandbox").resolve(),
+            )
             self.assertEqual(
                 (sandbox / "duplicate_copy_a.txt").read_bytes(),
                 (sandbox / "duplicate_copy_b.txt").read_bytes(),
