@@ -25,6 +25,18 @@ New-LocalUser -Name $userName -Password $securePassword -AccountNeverExpires `
     -PasswordNeverExpires -UserMayNotChangePassword | Out-Null
 $identity = "$env:COMPUTERNAME\$userName"
 
+# Hosted images may enable Developer Mode, which lets ordinary users create
+# symlinks and defeats the frozen suite's expected privilege-based skip.
+$developerModeKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock"
+if (Test-Path $developerModeKey) {
+    $developerMode = Get-ItemProperty -Path $developerModeKey `
+        -Name AllowDevelopmentWithoutDevLicense -ErrorAction SilentlyContinue
+    if ($developerMode.AllowDevelopmentWithoutDevLicense -eq 1) {
+        Set-ItemProperty -Path $developerModeKey `
+            -Name AllowDevelopmentWithoutDevLicense -Value 0
+    }
+}
+
 # Run the frozen suite as a standard user so symlink tests exercise the
 # same restricted environment supported by ordinary desktop users.
 & icacls.exe $workspace /grant "${identity}:(OI)(CI)M" /T /C /Q | Out-Null
