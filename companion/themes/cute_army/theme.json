@@ -1,0 +1,25 @@
+{
+  "name": "Cute Army",
+  "version": 1,
+  "colors": {
+    "soldier": "#A7F3D0",
+    "outline": "#14532D",
+    "item": "#FEF3C7",
+    "caption": "#F9FAFB",
+    "portal": "#93C5FD",
+    "base": "#FDE68A",
+    "crate": "#FCD34D",
+    "heavy": "#F59E0B",
+    "boss": "#EF4444",
+    "sparkle": "#FDE047",
+    "dust": "#D6D3D1",
+    "emote": "#2563EB",
+    "ribbon_pdf": "#EF4444",
+    "ribbon_image": "#A855F7",
+    "ribbon_video": "#F97316",
+    "ribbon_archive": "#14B8A6",
+    "ribbon_text": "#3B82F6",
+    "ribbon_default": "#64748B",
+    "badge": "#DC2626"
+  }
+}

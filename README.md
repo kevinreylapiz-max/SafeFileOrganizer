@@ -12,6 +12,30 @@ SafeFileOrganizer is a safety-first file organizer. It classifies files
 by extension into category folders, detects duplicates, and quarantines
 empty folders and (optionally) temp/cache files. It never deletes.
 
+## Cute Army Companion Desktop App
+
+The optional Windows companion adds a friendly, procedural desktop swarm to
+the existing CLI. Start with **Preview (Swarm Dry-Run) → Review → Authorize**:
+the swarm is a visual explanation of the plan, not a way to touch files.
+Review the complete plan before choosing to organize; movement still requires
+typing `MOVE FILES`, and restore requires typing `RESTORE FILES`.
+
+When a v0.1.2 build is published, download the Windows `.zip` and
+`SHA256SUMS.txt` from the
+[GitHub Releases page](https://github.com/kevinreylapiz-max/SafeFileOrganizer/releases),
+verify the checksum, and extract the archive. For setup, controls, offline
+themes, and safety details, see the
+[Companion guide](./companion/README_COMPANION.md).
+
+On Windows 11 with Smart App Control enabled, a packaged build may be blocked
+with `WinError 4551`. After installing the companion requirements, running
+from source with a trusted, signed Python 3.10+ runtime avoids launching a
+separate core executable:
+
+```powershell
+python companion/main.py
+```
+
 ## 1. What it does
 
 - Scans one or more approved roots (top-level files only, per Q1).
