@@ -1,4 +1,7 @@
-# SafeFileOrganizer v0.1.1
+# SafeFileOrganizer v0.1.2
+
+The CLI safety engine remains at its audited v0.1.1 baseline; v0.1.2 adds the
+optional Cute Army Companion desktop app.
 
 **BACK UP IMPORTANT DATA BEFORE USING THE APPLICATION.**
 
@@ -20,7 +23,7 @@ the swarm is a visual explanation of the plan, not a way to touch files.
 Review the complete plan before choosing to organize; movement still requires
 typing `MOVE FILES`, and restore requires typing `RESTORE FILES`.
 
-When a v0.1.2 build is published, download the Windows `.zip` and
+When the v0.1.2 build is published, download the Windows `.zip` and
 `SHA256SUMS.txt` from the
 [GitHub Releases page](https://github.com/kevinreylapiz-max/SafeFileOrganizer/releases),
 verify the checksum, and extract the archive. For setup, controls, offline
