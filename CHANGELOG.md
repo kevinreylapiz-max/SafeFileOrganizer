@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.2 — Companion Desktop Overlay (unreleased)
+## v0.1.2 — Companion Desktop Overlay (2026-12-02)
 
 - Added the optional PySide6 Windows companion with a selectable, transparent
   desktop swarm and plain-language review workflow.
